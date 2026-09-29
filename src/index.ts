@@ -31,7 +31,7 @@
  *
  *   const result = await gate(ctx, exec, {
  *     local:         true,
- *     daemonUrl:     'http://127.0.0.1:7990',
+ *     daemonUrl:     'http://127.0.0.1:8787',
  *     bundle_oid:    '<governed-action bundle OID>',
  *     principal_oid: '<operator session OID>',
  *   })
@@ -110,7 +110,7 @@ export interface SynoiConfig {
 
   /** Enable local-daemon mode. Also implied when daemonUrl is set. */
   local?:         boolean
-  /** URL of the local daemon. Default: SYNOI_DAEMON_URL env, else http://127.0.0.1:7990.
+  /** URL of the local daemon. Default: SYNOI_DAEMON_URL env, else http://127.0.0.1:8787.
    *  Used only when local mode is active. */
   daemonUrl?:     string
   /** The governed-action bundle OID to submit with every local gate() call.
@@ -188,7 +188,7 @@ function resolveConfig(cfg: SynoiConfig = {}): ResolvedConfig {
       if (lvl === 'warn' || lvl === 'error') console.warn(`[synoi-sdk] ${lvl}: ${msg}`)
     }),
     isLocal,
-    daemonUrl:         cfg.daemonUrl ?? process.env['SYNOI_DAEMON_URL'] ?? 'http://127.0.0.1:7990',
+    daemonUrl:         cfg.daemonUrl ?? process.env['SYNOI_DAEMON_URL'] ?? 'http://127.0.0.1:8787',
     bundle_oid:        cfg.bundle_oid ?? 'capbundle/1',
     principal_oid,
     originating_receipt_oid: cfg.originating_receipt_oid ?? null,
